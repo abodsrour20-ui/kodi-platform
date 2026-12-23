@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin
+Disallow: /parent
+Disallow: /learn
+Disallow: /login
+Disallow: /notifications
+Disallow: /password
+Disallow: /media
+Disallow: /children

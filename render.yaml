@@ -1,0 +1,83 @@
+# مخطط نشر كودي على Render (Blueprint): خدمة ويب Docker
+# + قاعدة PostgreSQL سحابية، مربوطة بمتغيرات بيئة.
+# لا أسرار في هذا الملف: كلمة مرور القاعدة تأتي من Render نفسه
+# (fromDatabase)، وAPP_KEY يُدخل يدويًا مرة واحدة في اللوحة.
+services:
+  - type: web
+    name: kodi
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Kodi
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      # يُدخل يدويًا في لوحة Render (من php artisan key:generate --show)
+      # ولا يُكتب هنا ولا في Git أبدًا.
+      - key: APP_KEY
+        sync: false
+      # بعد أول نشر يصبح الرابط https://kodi.onrender.com
+      # (أو الاسم الذي اخترته)؛ حدّث القيمة إن تغيّر الاسم.
+      - key: APP_URL
+        value: https://kodi.onrender.com
+      - key: APP_LOCALE
+        value: ar
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      # قاعدة PostgreSQL السحابية: القيم من خدمة القاعدة نفسها.
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: kodi-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: kodi-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: kodi-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: kodi-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: kodi-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_ENCRYPT
+        value: "true"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: FILESYSTEM_DISK
+        value: local
+      # البث اللحظي اختياري: بدونه تعمل الإشعارات المحفوظة والجرس.
+      - key: BROADCAST_CONNECTION
+        value: "null"
+      # البريد الحقيقي اختياري عند الإطلاق؛ اضبط SMTP من اللوحة.
+      - key: MAIL_MAILER
+        value: log
+      # زرع المسارات والدروس والحسابات التجريبية عند الإقلاع
+      # (آمن لإعادة التشغيل)؛ أطفئه بعد أول نشر ناجح.
+      - key: SEED_ON_DEPLOY
+        value: "true"
+
+databases:
+  - name: kodi-db
+    plan: free
+    databaseName: kodi
+    user: kodi

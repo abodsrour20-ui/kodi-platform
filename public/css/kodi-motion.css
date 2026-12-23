@@ -1,0 +1,64 @@
+/* ===== Kodi motion: page transitions, scroll-reveal, count-up, slow float =====
+   ملف عادي يُحمَّل بوسم <link> مباشرة (لا يعتمد على Vite إطلاقًا).
+   ملاحظة: كل هذه الكلاسات تُضاف عبر JS وقت التشغيل فقط.
+   بدون JS يبقى المحتوى ظاهرًا بالكامل كالمعتاد. */
+
+/* (a) Page transitions — يضيف JS كلاس page-transition + page-hidden
+   إلى <main> عند التحميل ثم يزيل page-hidden ليتلاشى المحتوى للداخل،
+   وعند النقر على رابط داخلي يضيف page-hidden ثم ينتقل بعد ~220ms. */
+main.page-transition {
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+main.page-hidden {
+    opacity: 0;
+    transform: translateY(4px);
+}
+
+/* (b) Scroll-reveal — يضيف JS كلاس reveal إلى main section و[data-reveal]
+   وقت التشغيل فقط، ثم is-visible عند دخول العنصر إلى الشاشة.
+   بدون JS لا يُضاف reveal أصلًا فيبقى كل شيء ظاهرًا. */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* (d) Slow float — طفو لطيف للرسوم التوضيحية (±7px، 7 ثوانٍ). */
+.float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Motion: كل محتوى الـ reveal يظهر فورًا بلا إخفاء أو تحريك،
+       ولا طفو بطيء، ولا تلاشي عند التنقل بين الصفحات. */
+    .reveal,
+    .reveal.is-visible,
+    main.page-hidden {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .float-slow {
+        animation: none !important;
+    }
+}

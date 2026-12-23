@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../../public/js/*.js';
+@source '../**/*.js';
+@source not '../../tests';
+
+@theme {
+    --font-sans: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --color-brand-navy: #0f2a2e;
+    --color-brand-blue: #0f766e;
+    --color-brand-deep: #115e59;
+    /* NFR-04: emerald-700 لا 600 — تباين الأبيض عليه 5.48 (600 يعطي 3.77) لزر «احجز» ورابط «تعرّف على المسار» ونهايات التدرجات ذات النص الصغير. */
+    --color-brand-green: #047857;
+    --color-brand-cyan: #2dd4bf;
+    --color-brand-amber: #f59e0b;
+    --color-brand-sky: #0d9488;
+    --color-brand-bg: #eafbf6;
+    --color-brand-yellow: #fbbf24;
+    /* Game buttons (public/js/kodi-games.js) — must exist or buttons render white */
+    --color-brand: #0f766e;
+    --color-brand-dark: #115e59;
+    --color-brand-light: #ccfbf1;
+    --color-mint-light: #d9f2eb;
+    --color-mint-dark: #0f766e;
+    /* كلاسات الظل (كانت قيمها في إعداد Tailwind CDN فقط؛ الآن في بناء
+       Vite حتى يعمل الظل بلا إنترنت وبقيم مطابقة للمعتمدة). */
+    --shadow-card: 0 2px 12px rgba(15, 42, 46, 0.07);
+    --shadow-soft: 0 4px 24px rgba(13, 148, 136, 0.14);
+    --shadow-glow: 0 25px 60px rgba(13, 148, 136, 0.14);
+}
+
+:root {
+    color-scheme: light;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Placeholder افتراضي Tailwind نصف شفاف (3.41:1) دون NFR-04. */
+::placeholder {
+    color: #475569;
+    opacity: 1;
+}
+
+body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, rgba(13, 148, 136, 0.08), transparent 30%),
+        linear-gradient(180deg, #eafbf6 0%, #f8fbff 100%);
+    color: #0f2a2e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* Motion: قواعد الحركة نفسها في public/css/kodi-motion.css
+       (ملف عادي لا يعتمد على Vite) — انظر هناك. */
+}
+
+.kody-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.kody-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.kody-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.kody-glow {
+    box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.08), 0 25px 60px rgba(13, 148, 136, 0.12);
+}
+
+.kody-hero-code {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.kody-hero-code pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.kody-input {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.8);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.9rem 1rem;
+    font-size: 0.98rem;
+    color: #0f172a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kody-input:focus {
+    border-color: rgba(15, 118, 110, 0.8);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+.kody-input:focus-visible {
+    outline: 3px solid #b45309;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #fbbf24;
+}
+
+.kody-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    padding: 0.8rem 1.2rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kody-button:hover {
+    transform: translateY(-1px);
+}
+
+.kody-button:focus-visible,
+.kody-link:focus-visible,
+.kody-toggle:focus-visible {
+    outline: 3px solid #b45309;
+    box-shadow: 0 0 0 6px #fbbf24;
+    outline-offset: 2px;
+}
+
+.kody-link {
+    transition: color 0.2s ease;
+}
+
+.kody-link:hover {
+    color: #0f766e;
+}
+
+@media (max-width: 640px) {
+    .kody-card {
+        border-radius: 1.1rem;
+    }
+}
+
+/* كلاسات قديمة تستعملها صفحات الدروس واللوحات ونماذج الإدارة
+   (لم تكن معرّفة أصلًا) — تعريفها الآن بألوان التصميم المعتمد. */
+.card {
+    background: #fff;
+    border: 1px solid #d9f2eb;
+    border-radius: 1.5rem;
+    box-shadow: 0 2px 12px rgba(15, 42, 46, 0.07);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+.card h1, .card h2, .card h3 { color: #0f2a2e; }
+.button, button[type="submit"].button, a.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 800;
+    background: #0f766e;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+.button:hover:not(:disabled) { background: #115e59; }
+.button:disabled { cursor: not-allowed; }
+/* زر يوتيوب: أحمر داكن بما يكفي لتباين النص الأبيض 4.5:1
+   ‏(NFR-04)؛ الأحمر الصافي #FF0000 يعطي 4.00:1 فقط. */
+.button.youtube-button { background: #dc2626; }
+.button.youtube-button:hover:not(:disabled) { background: #b91c1c; }
+.stack { display: flex; flex-direction: column; gap: 0.9rem; }
+/* .grid داخل components حتى تغلبها أدوات utilities: خارج أي
+   طبقة كانت gap الافتراضية 20px تبتلع كل gap-* مقصودة في
+   القوالب، وقبلها كسرت الأعمدة (عيب R4). الأعمدة تُحدَّد دائمًا
+   بكلاسات Tailwind الصريحة (grid-cols-*) في القالب. */
+@layer components {
+    .grid { display: grid; gap: 1.25rem; }
+}
+/* main في layouts/app: ‏mx-auto مع max-w-7xl داخل حاوية flex عمودية
+   تُلغي الـ stretch فيلتصق عرض main بعرض محتواه (الدروس 697px بدل
+   1280px، التقييم 584px — عيب R5). ‏width: 100% يجبره على الملء حتى
+   الحد الأقصى مع بقاء التمركز سليماً؛ لا تُزِل هذه القاعدة أبدًا. */
+main { width: 100%; }
+
+/* صفحات الدروس — هوية المنصة (R5): عناوين بحجم حقيقي وألوان teal/navy
+   ولمسات amber بدل العناوين الباهتة 16px؛ كل القواعد هنا موسومة
+   بـ .lesson-* فلا تمس أي صفحة أخرى. لا تُزِل هذا الكتلة. */
+.lesson-article h1 { font-size: 1.9rem; font-weight: 900; color: #0f2a2e; line-height: 1.35; margin-bottom: .5rem; }
+.lesson-article h2 { font-size: 1.35rem; font-weight: 800; color: #0f766e; margin-top: 1.75rem; }
+.lesson-article h3 { font-size: 1.15rem; font-weight: 800; color: #0f2a2e; }
+.lesson-article p { line-height: 1.9; }
+.lesson-article .lesson-back { display: inline-flex; align-items: center; font-weight: 800; color: #0f766e; background: #ccfbf1; border-radius: 9999px; padding: .65rem 1rem; }
+.lesson-article .lesson-back:hover { color: #115e59; background: #99f6e4; }
+.lesson-article .lesson-video { border-top: 4px solid #0d9488; }
+.lesson-article .lesson-challenge { background: #f0fdfa; border: 2px solid #99f6e4; }
+.lesson-article .lesson-challenge h2 { border-inline-start: 5px solid #fbbf24; padding-inline-start: .75rem; margin-top: 0; }
+.lesson-article details summary { color: #0f766e; font-weight: 800; cursor: pointer; }
+.lesson-article pre { background: #0f2a2e; color: #ccfbf1; border-radius: 1rem; padding: 1rem 1.25rem; overflow-x: auto; direction: ltr; text-align: left; }
+.lesson-article pre code { color: inherit; background: transparent; }
+.lesson-article video#lesson-video { width: 100%; border-radius: 1rem; }
+/* خطوات تحدي المتاهة (12): شبكة عمودين على الشاشات الواسعة عبر كلاس
+   Tailwind md:grid-cols-2 في القالب، وعمود واحد على الجوال؛ تسميات
+   واضحة وأهداف لمس كبيرة بما يكفي لطفل. */
+.maze-step label { display: block; font-weight: 800; color: #0f2a2e; margin-bottom: .4rem; font-size: 1rem; }
+.maze-step select.kody-input { min-height: 3.5rem; font-size: 1.05rem; font-weight: 700; }
+.status {
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+}
+.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    border-radius: 1rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+}
+.alert {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+}
+.muted { color: #475569; }
+.media { color: #0f766e; font-weight: 700; }
+
+/* خلايا لعبة الروبوت والكنز: تصغر مع الشاشة (clamp) حتى لا تكسر لوحة
+   الطفل على الجوال، والـ SVG المباشر داخلها يصغر مع الخلية. */
+.maze-cell { width: clamp(1.75rem, 8.5vw, 2.5rem); height: clamp(1.75rem, 8.5vw, 2.5rem); }
+.maze-cell > svg { width: 80%; height: 80%; }
+
+/* قواعد الحركة (page-transition / reveal / float-slow) انتقلت إلى
+   public/css/kodi-motion.css — ملف عادي يُحمَّل بوسم <link> مباشرة
+   ولا يعتمد على بناء Vite. */
+
+
+/* Code blocks never widen the page on narrow phones (Java lesson/game code). */
+pre {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+.kodi-lesson-body, .kodi-game-stage {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* رابط التخطي للمحتوى: مخفي حتى يصله تركيز لوحة المفاتيح. */
+.skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: #0f766e;
+    color: #fff;
+    font-weight: 800;
+    padding: 0.65rem 1.1rem;
+    border-radius: 0 0 1rem 1rem;
+    transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* حقل كلمة المرور: مساحة لزر الإظهار في جهة نهاية السطر فعليًا
+   (يسار الصفحة في RTL) حتى لا يغطي النص المدخل. */
+.kody-password-input { padding-inline-end: 3.25rem; }
+
+
+/* أهداف لمس لا تقل عن 44px للعناصر التفاعلية الأساسية. */
+button,
+a[class*="rounded-full"],
+[data-nav-link] {
+    min-height: 2.75rem;
+}
+[data-nav-link] {
+    display: inline-flex;
+    align-items: center;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+select {
+    min-height: 2.75rem;
+}
