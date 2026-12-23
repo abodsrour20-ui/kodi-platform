@@ -23,7 +23,7 @@ services:
       # بعد أول نشر يصبح الرابط https://kodi.onrender.com
       # (أو الاسم الذي اخترته)؛ حدّث القيمة إن تغيّر الاسم.
       - key: APP_URL
-        value: https://kodi.onrender.com
+        value: https://kodi-w47w.onrender.com
       - key: APP_LOCALE
         value: ar
       - key: LOG_CHANNEL
@@ -74,7 +74,7 @@ services:
       # زرع المسارات والدروس والحسابات التجريبية عند الإقلاع
       # (آمن لإعادة التشغيل)؛ أطفئه بعد أول نشر ناجح.
       - key: SEED_ON_DEPLOY
-        value: "true"
+        value: "false"
 
 databases:
   - name: kodi-db
