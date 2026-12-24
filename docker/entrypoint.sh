@@ -33,7 +33,9 @@ php artisan migrate --force
 if [ "$SEED_ON_DEPLOY" = "true" ]; then
     php artisan db:seed --force
 fi
-
+if [ -n "$KODI_ADMIN_PASSWORD" ]; then
+    php artisan tinker --execute="\App\Models\User::where('email', 'admin@kids.test')->update(['password' => \Illuminate\Support\Facades\Hash::make(env('KODI_ADMIN_PASSWORD'))]); \App\Models\User::where('email', 'parent@kids.test')->update(['password' => \Illuminate\Support\Facades\Hash::make(env('KODI_PARENT_PASSWORD'))]); \App\Models\User::where('username', 'hero10')->update(['password' => \Illuminate\Support\Facades\Hash::make(env('KODI_CHILD_PASSWORD'))]); echo 'Demo passwords reset.';"
+fi
 # كاش الإنتاج: إعدادات ومسارات وواجهات مجمّعة جاهزة،
 # فيقل زمن كل طلب ولا يُقرأ .env مع كل زيارة.
 php artisan config:cache
